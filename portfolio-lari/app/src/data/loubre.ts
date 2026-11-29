@@ -52,9 +52,9 @@ export const recorrido = {
   // Vacío = rollo dibujado en vector. Con tu imagen del Figma: '/loubre/rollo.png'
   canister: '',
   photos: Array.from(
-    { length: 7 },
-    (_, i) => `/loubre/recorrido/foto-${String(i + 1).padStart(2, '0')}.svg`
-  ),
+    { length: 17 },
+    (_, i) => `/loubre/recorrido/foto-${i + 1}.svg`
+  )
 }
 
 export type Social = {

@@ -3,16 +3,36 @@ export type ContactPayload = {
   telefono: string
   email: string
   mensaje: string
+  _gotcha?: string // trampa anti-spam: las personas no la ven, los bots sí la llenan
 }
 
-// En desarrollo SIMULA el envío para que puedas ver las animaciones.
-// En el sitio publicado devuelve error a propósito, para no decir "enviado"
-// cuando en realidad no llegó nada. El envío real se conecta en el próximo paso.
+// Este link es público a propósito: cualquier formulario de Formspree lo muestra en su HTML
+const ENDPOINT = 'https://formspree.io/f/maeovbyv'
+
 export async function sendMessage(data: ContactPayload): Promise<void> {
-  if (process.env.NODE_ENV === 'development') {
-    await new Promise((resolve) => setTimeout(resolve, 1200))
-    console.info('[contacto] mensaje simulado:', data)
-    return
+  const res = await fetch(ENDPOINT, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify({
+      ...data,
+      _subject: `Nuevo mensaje de ${data.nombre} · loubre`, // asunto del mail (opcional)
+    }),
+  })
+
+  if (!res.ok) {
+    // Formspree devuelve los motivos del error en un arreglo "errors"
+    let detail = ''
+    try {
+      const json = await res.json()
+      if (Array.isArray(json.errors)) {
+        detail = json.errors.map((e: { message: string }) => e.message).join(', ')
+      }
+    } catch {
+      // la respuesta no era JSON
+    }
+    throw new Error(detail || `Error ${res.status}`)
   }
-  throw new Error('El envío real todavía no está conectado')
 }

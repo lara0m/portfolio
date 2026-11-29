@@ -69,7 +69,8 @@ export default function Contacto() {
   const [status, setStatus] = useState<Status>('idle')
   const [shaking, setShaking] = useState(false)
   const [flash, setFlash] = useState(0)
-
+  const [trap, setTrap] = useState('')
+  
   const set = (k: keyof Fields) => (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setValues((v) => ({ ...v, [k]: e.target.value }))
     if (errors[k]) setErrors((er) => ({ ...er, [k]: undefined }))
@@ -89,7 +90,7 @@ export default function Contacto() {
 
     setStatus('sending')
     try {
-      await sendMessage(values)
+      await sendMessage({ ...values, _gotcha: trap })
       setFlash((n) => n + 1) // dispara el flash
       setValues(EMPTY)
       setStatus('sent')
@@ -164,6 +165,16 @@ export default function Contacto() {
               noValidate
             >
               <fieldset className="ct__fs" disabled={status === 'sending'}>
+                  <input
+                    className="hp"
+                    type="text"
+                    name="_gotcha"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    value={trap}
+                    onChange={(e) => setTrap(e.target.value)}
+                />
                 <div className="ct__a ct__row" style={d(2)}>
                   <Field label="Nombre" required error={errors.nombre}>
                     <input

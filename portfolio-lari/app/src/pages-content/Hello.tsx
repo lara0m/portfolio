@@ -1,21 +1,7 @@
 import type { PortfolioProfile } from '../data/projects'
 import Footer from '../components/Footer'
+import PortraitReveal from '../components/PortraitReveal'
 
-const ASCII_PLANET = String.raw`             .-=========-.
-        .-''  _..---.._  ''-.
-      .'   .-'  .---.  '-.   '.
-     /   .'   .'     '.   '.   \
-    ;   /   .'  .-.    '.   \   ;
-    |  ;   /   /   \    \   ;  |
-    ;  |   |   |   |    |   |  ;
-     \  '.  '.  '-'   .'  .'  /
-      '.  '-._'---'_.-'  .'
-        '-._   '---'   _.-'
-            '---...---'
-        .-=================-.
-     .-'  . . . . . . . .  '-.
-   .' . . . . . . . . . . . . '.
-  '-----------------------------'`
 
 export default function Hello({
   profile,
@@ -50,18 +36,16 @@ export default function Hello({
             </div>
           </div>
 
-          <figure className="ascii-card">
+          <figure className="ascii-card portrait-card">
             <figcaption className="ascii-card__bar">
               <span><i /> <i /> <i /></span>
-              <span>terminal — 80×24</span>
+              <span>retrato — Lara Muiña</span>
               <span>ASCII</span>
             </figcaption>
-            <pre aria-label="Ilustración ASCII de un planeta con anillos">
-              <code>{ASCII_PLANET}</code>
-            </pre>
+            <PortraitReveal />
             <div className="ascii-card__meta">
-              <span>FIG. 01 / ORBITAL VIEW</span>
-              <span>01001010</span>
+              <span>DESLIZÁ EL CURSOR PARA TRANSFORMAR</span>
+              <span>IMG → TXT</span>
             </div>
           </figure>
         </div>

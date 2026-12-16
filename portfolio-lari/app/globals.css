@@ -5,6 +5,10 @@
   --muted: #77766f;
   --blue: #536dfe;
   --lime: #cbff43;
+  --surface: #f2f0e6;
+  --soft-ink: #3f3f3b;
+  --grid-line: rgba(23,23,23,.07);
+  --line: rgba(23,23,23,.28);
   --font-code: var(--font-plex), 'Courier New', monospace;
   --font-display: Arial, Helvetica, sans-serif;
 }
@@ -331,4 +335,83 @@ a { color: inherit; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+.app {
+  background: var(--paper);
+  color: var(--ink);
+  transition: background-color .25s ease, color .25s ease;
+}
+.header__tools { display: flex; align-items: stretch; margin-left: auto; }
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 15px;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-size: 10px;
+  text-transform: uppercase;
+  transition: background-color .18s ease, color .18s ease;
+}
+.theme-toggle:hover, .theme-toggle:focus-visible { background: var(--lime); color: #171717; }
+.theme-toggle > span:first-child { color: var(--blue); font-size: 17px; }
+.theme-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: -3px; }
+
+.ascii-card { animation: planet-float 5s ease-in-out infinite; }
+.ascii-card pre { animation: terminal-flicker 7s steps(1, end) infinite; }
+.intro__status i { animation: status-blink 1.8s ease-in-out infinite; }
+.intro__btn, .tab, .project-card, .filter-chip, .foot__item { transition: transform .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease; }
+.project-card:hover { transform: translateY(-4px); box-shadow: 5px 5px 0 var(--blue); }
+@keyframes planet-float { 0%, 100% { transform: rotate(1deg) translateY(0); } 50% { transform: rotate(-.5deg) translateY(-7px); } }
+@keyframes terminal-flicker { 0%, 96%, 98%, 100% { opacity: 1; } 97% { opacity: .84; } }
+@keyframes status-blink { 50% { opacity: .48; } }
+
+[data-theme='dark'] {
+  --paper: #15171a;
+  --ink: #eeeee8;
+  --muted: #a1a39f;
+  --surface: #202226;
+  --soft-ink: #d0d1cb;
+  --grid-line: rgba(238,238,232,.09);
+  --line: rgba(238,238,232,.3);
+}
+[data-theme='dark'] .header,
+[data-theme='dark'] .project-toolbar,
+[data-theme='dark'] .project-card,
+[data-theme='dark'] .about-photo-wrap,
+[data-theme='dark'] .foot,
+[data-theme='dark'] .tl-stage { background-color: var(--paper); }
+[data-theme='dark'] .ascii-card { background: var(--surface); color: var(--ink); }
+[data-theme='dark'] .ascii-card__bar { color: var(--ink); border-bottom-color: rgba(238,238,232,.25); }
+[data-theme='dark'] .tab--active,
+[data-theme='dark'] .intro__btn,
+[data-theme='dark'] .filter-chip:hover,
+[data-theme='dark'] .filter-chip--active,
+[data-theme='dark'] .about-copy__role,
+[data-theme='dark'] .project-card__index { color: #171717; }
+[data-theme='dark'] .project-card__featured { color: #f2f0e6; }
+[data-theme='dark'] .intro__summary,
+[data-theme='dark'] .about-copy__paragraph,
+[data-theme='dark'] .project-card__description,
+[data-theme='dark'] .code__line,
+[data-theme='dark'] .tl-line { color: var(--soft-ink); }
+[data-theme='dark'] .intro__grid { background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); }
+[data-theme='dark'] .about-page,
+[data-theme='dark'] .projects-page { background-image: linear-gradient(rgba(238,238,232,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(238,238,232,.045) 1px, transparent 1px); }
+[data-theme='dark'] .sidebar { background: rgba(238,238,232,.025); }
+[data-theme='dark'] .theme-toggle:hover,
+[data-theme='dark'] .theme-toggle:focus-visible { color: #171717; }
+
+@media (max-width: 900px) {
+  .header__tools { margin-left: auto; }
+  .theme-toggle { padding: 0 11px; }
+}
+@media (max-width: 680px) {
+  .header__tools { min-height: 54px; margin-left: auto; }
+  .header__build { display: none; }
+  .theme-toggle { padding: 0 13px; }
 }

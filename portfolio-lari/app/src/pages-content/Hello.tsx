@@ -1,20 +1,21 @@
 import type { PortfolioProfile } from '../data/projects'
 import Footer from '../components/Footer'
 
-const ASCII_DESK = String.raw`      .----------------------------------.
-      |  lara@workstation: ~/portfolio   |
-      |----------------------------------|
-      |  > build things                  |
-      |  > solve real problems           |
-      |  > learn by shipping             |
-      |                                  |
-      |      _____________               |
-      |     /            /|              |
-      |    /____________/ |              |
-      |    |  >_       |  |              |
-      |    |___________| /               |
-      |    (___________)/                |
-      '----------------------------------'`
+const ASCII_PLANET = String.raw`             .-=========-.
+        .-''  _..---.._  ''-.
+      .'   .-'  .---.  '-.   '.
+     /   .'   .'     '.   '.   \
+    ;   /   .'  .-.    '.   \   ;
+    |  ;   /   /   \    \   ;  |
+    ;  |   |   |   |    |   |  ;
+     \  '.  '.  '-'   .'  .'  /
+      '.  '-._'---'_.-'  .'
+        '-._   '---'   _.-'
+            '---...---'
+        .-=================-.
+     .-'  . . . . . . . .  '-.
+   .' . . . . . . . . . . . . '.
+  '-----------------------------'`
 
 export default function Hello({
   profile,
@@ -53,13 +54,13 @@ export default function Hello({
             <figcaption className="ascii-card__bar">
               <span><i /> <i /> <i /></span>
               <span>terminal — 80×24</span>
-              <span>TXT</span>
+              <span>ASCII</span>
             </figcaption>
-            <pre aria-label="Ilustración ASCII de una estación de trabajo">
-              <code>{ASCII_DESK}</code>
+            <pre aria-label="Ilustración ASCII de un planeta con anillos">
+              <code>{ASCII_PLANET}</code>
             </pre>
             <div className="ascii-card__meta">
-              <span>FIG. 01 / DEV DESK</span>
+              <span>FIG. 01 / ORBITAL VIEW</span>
               <span>01001010</span>
             </div>
           </figure>

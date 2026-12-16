@@ -23,10 +23,18 @@ export default function PortfolioApp({
   projects: Project[]
 }) {
   const [active, setActive] = useState('hello')
+  const [isDark, setIsDark] = useState(false)
 
   return (
-    <div className="app">
-      <Header tabs={TABS} active={active} onChange={setActive} name={profile.name} />
+    <div className="app" data-theme={isDark ? 'dark' : 'light'}>
+      <Header
+        tabs={TABS}
+        active={active}
+        onChange={setActive}
+        name={profile.name}
+        isDark={isDark}
+        onToggleTheme={() => setIsDark((current) => !current)}
+      />
       <main className="main">
         <div className="page" key={active}>
           {active === 'hello' && (

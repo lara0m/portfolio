@@ -4,10 +4,12 @@ type HeaderProps = {
   tabs: { id: string; label: string }[]
   active: string
   name: string
+  isDark: boolean
   onChange: (id: string) => void
+  onToggleTheme: () => void
 }
 
-export default function Header({ tabs, active, name, onChange }: HeaderProps) {
+export default function Header({ tabs, active, name, isDark, onChange, onToggleTheme }: HeaderProps) {
   return (
     <header className="header">
       <a className="header__name" href="#inicio" onClick={(event) => {
@@ -29,7 +31,19 @@ export default function Header({ tabs, active, name, onChange }: HeaderProps) {
           </button>
         ))}
       </nav>
-      <span className="header__build"><i /> portfolio_v1.0</span>
+      <div className="header__tools">
+        <button
+          className="theme-toggle"
+          type="button"
+          onClick={onToggleTheme}
+          aria-label={`Activar modo ${isDark ? 'claro' : 'oscuro'}`}
+          aria-pressed={isDark}
+        >
+          <span aria-hidden="true">{isDark ? '☼' : '◐'}</span>
+          <span>{isDark ? 'modo claro' : 'modo oscuro'}</span>
+        </button>
+        <span className="header__build"><i /> portfolio_v1.0</span>
+      </div>
     </header>
   )
 }

@@ -1,54 +1,27 @@
-import type { ReactNode } from 'react'
+import type { PortfolioProfile } from '../data/projects'
 import { FaLinkedinIn, FaGithub } from 'react-icons/fa'
 import { MailIcon, PhoneIcon } from './Icons'
-import { contacts } from '../data/contact'
 
-function Item({
-  href,
-  icon,
-  label,
-  open = false,
-  external = false,
-  className = '',
-}: {
-  href: string
-  icon: ReactNode
-  label: string
-  open?: boolean // true = el nombre se ve siempre; false = solo al pasar el mouse
-  external?: boolean
-  className?: string
-}) {
-  return (
-    <a
-      className={`foot__item ${open ? 'foot__item--open' : ''} ${className}`}
-      href={href}
-      aria-label={label}
-      {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
-    >
-      {icon}
-      <span className="foot__label">{label}</span>
-    </a>
-  )
-}
-
-export default function Footer() {
+export default function Footer({ profile }: { profile: PortfolioProfile }) {
   return (
     <footer className="foot">
+      <span className="foot__title">HABLEMOS</span>
       <div className="foot__group">
-        <span className="foot__title">contacto:</span>
-        <Item href={contacts.email.href} label={contacts.email.label} icon={<MailIcon />} open className="foot__item--mail" />
-        <Item href={contacts.phone.href} label={contacts.phone.label} icon={<PhoneIcon />} />
-        <Item href={contacts.linkedin.href} label={contacts.linkedin.label} icon={<FaLinkedinIn />} external />
+        <a className="foot__item" href={`mailto:${profile.email}`} aria-label={`Enviar correo a ${profile.email}`}>
+          <MailIcon /> <span>{profile.email}</span>
+        </a>
+        <a className="foot__item" href={`tel:${profile.phone.replaceAll(' ', '')}`} aria-label={`Llamar a ${profile.phone}`}>
+          <PhoneIcon /> <span>{profile.phone}</span>
+        </a>
       </div>
-
-      <Item
-        href={contacts.github.href}
-        label={contacts.github.label}
-        icon={<FaGithub />}
-        open
-        external
-        className="foot__item--right"
-      />
+      <div className="foot__group foot__group--social">
+        <a className="foot__item" href={profile.linkedin} target="_blank" rel="noreferrer">
+          <FaLinkedinIn /> <span>{profile.linkedinLabel}</span>
+        </a>
+        <a className="foot__item foot__item--github" href={profile.github} target="_blank" rel="noreferrer">
+          <FaGithub /> <span>{profile.githubLabel}</span>
+        </a>
+      </div>
     </footer>
   )
 }

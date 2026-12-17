@@ -21,6 +21,7 @@ export async function getPortfolioContent(): Promise<{
     ? {
         name: profileEntry.data.name,
         role: profileEntry.data.role,
+        introSummary: profileEntry.data.introSummary,
         email: profileEntry.data.email,
         phone: profileEntry.data.phone,
         github: profileEntry.data.github,

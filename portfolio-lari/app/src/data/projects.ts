@@ -16,6 +16,7 @@ export type Project = {
 export type PortfolioProfile = {
   name: string
   role: string
+  introSummary: string
   email: string
   phone: string
   github: string

@@ -10,6 +10,7 @@ export default defineConfig({
       schema: z.object({
         name: z.string().min(1),
         role: z.string().min(1),
+        introSummary: fields.textarea(),
         email: fields.email(),
         phone: z.string().min(1),
         github: fields.url(),

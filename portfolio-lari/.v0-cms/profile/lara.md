@@ -1,6 +1,7 @@
 ---
 name: Lara Muiña
 role: Back-end developer · estudiante en ORT
+introSummary: Desarrolladora back-end en formación y nadadora de alto rendimiento. Me interesa crear soluciones útiles y aprender resolviendo problemas.
 email: laritamuina@gmail.com
 phone: '+54 9 11 2563-4261'
 github: 'https://github.com/lara0m'

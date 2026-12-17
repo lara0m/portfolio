@@ -39,7 +39,12 @@ export default function PortraitReveal() {
       const sampleContext = sample.getContext('2d', { willReadFrequently: true })
       if (!sampleContext) return
 
-      sampleContext.drawImage(image, 0, 0, columns, rows)
+      const coverScale = Math.max(columns / image.naturalWidth, rows / image.naturalHeight)
+      const imageWidth = image.naturalWidth * coverScale
+      const imageHeight = image.naturalHeight * coverScale
+      const imageOffsetX = (columns - imageWidth) / 2
+      const imageOffsetY = (rows - imageHeight) * 0.12
+      sampleContext.drawImage(image, imageOffsetX, imageOffsetY, imageWidth, imageHeight)
       const pixels = sampleContext.getImageData(0, 0, columns, rows).data
       const scale = window.devicePixelRatio || 1
       canvas.width = Math.round(width * scale)
@@ -84,7 +89,7 @@ export default function PortraitReveal() {
     <button
       className="portrait-reveal"
       type="button"
-      aria-label="Retrato de Lara en la piscina; activar para fijar o quitar la vista ASCII"
+      aria-label="Retrato de Lara en la piscina; activa para revelar o fijar la animación ASCII"
       aria-pressed={isPinned}
       data-ascii-visible={isAsciiVisible}
       style={{ '--ascii-progress': `${isPinned ? 100 : progress}%` } as CSSProperties}
@@ -102,7 +107,8 @@ export default function PortraitReveal() {
         src={PORTRAIT_SRC}
         alt=""
         fill
-        sizes="(max-width: 680px) 100vw, 40vw"
+        sizes="100vw"
+        preload
         unoptimized
       />
       <canvas className="portrait-reveal__ascii" ref={canvasRef} aria-hidden="true" />

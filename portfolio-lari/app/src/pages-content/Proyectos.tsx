@@ -1,80 +1,68 @@
-import { useRef, useState } from 'react'
-import Sidebar, { SidebarSection } from '../components/Sidebar'
+'use client'
+
+import { useMemo, useState } from 'react'
+import type { Project } from '../data/projects'
 import ProjectCard from '../components/ProjectCard'
 import { TECH_ICONS } from '../components/TechIcons'
-import { projects, ALL_TECHS, OTHERS_TITLE } from '../data/projects'
-import Reveal from '../components/Reveal'
 
-export default function Proyectos() {
+export default function Proyectos({ projects }: { projects: Project[] }) {
   const [selected, setSelected] = useState<string[]>([])
-  const othersRef = useRef<HTMLHeadingElement>(null)
-
+  const technologies = useMemo(
+    () => [...new Set(projects.flatMap((project) => project.techs))].sort(),
+    [projects],
+  )
+  const visibleProjects = projects.filter(
+    (project) => selected.length === 0 || project.techs.some((tech) => selected.includes(tech)),
+  )
   const toggle = (tech: string) =>
-    setSelected((prev) =>
-      prev.includes(tech) ? prev.filter((t) => t !== tech) : [...prev, tech]
-    )
-
-  // Sin filtros activos => se muestran todos
-  const matches = (techs: string[]) =>
-    selected.length === 0 || techs.some((t) => selected.includes(t))
-
-  const featured = projects.filter((p) => p.featured && matches(p.techs))
-  const others = projects.filter((p) => !p.featured && matches(p.techs))
+    setSelected((current) => current.includes(tech)
+      ? current.filter((item) => item !== tech)
+      : [...current, tech])
 
   return (
-    <div className="layout">
-      <Sidebar>
-        <SidebarSection title="stack-tecnológico">
-          {ALL_TECHS.map((tech) => {
-            const Icon = TECH_ICONS[tech]
-            return (
-              <label key={tech} className="tech">
-                <input
-                  type="checkbox"
-                  checked={selected.includes(tech)}
-                  onChange={() => toggle(tech)}
-                />
-                {Icon && <Icon className="tech__icon" />}
-                <span>{tech}</span>
-              </label>
-            )
-          })}
-        </SidebarSection>
-      </Sidebar>
-
-      <div className="proj-scroll">
-        <div className="proj-inner">
-          {featured.map((p) => (
-            <ProjectCard key={p.id} project={p} big />
-          ))}
-
-          {featured.length > 0 && others.length > 0 && (
-            <button
-              className="proj-hint"
-              onClick={() => othersRef.current?.scrollIntoView({ behavior: 'smooth' })}
-            >
-              Seguí bajando para ver mis otros proyectos ↓
-            </button>
-          )}
-
-          {others.length > 0 && (
-            <>
-              <Reveal className="proj-group-wrap">
-                <h2 className="proj-group" ref={othersRef}>
-                {OTHERS_TITLE}
-                </h2>
-              </Reveal>  
-              {others.map((p) => (
-                <ProjectCard key={p.id} project={p} />
-              ))}
-            </>
-          )}
-
-          {featured.length === 0 && others.length === 0 && (
-            <p className="muted">// ningún proyecto usa ese stack todavía</p>
-          )}
-        </div>
+    <section className="projects-page">
+      <div className="section-heading section-heading--projects">
+        <p className="section-heading__eyebrow">02 / TRABAJO SELECCIONADO</p>
+        <h1>Proyectos<span>.</span></h1>
+        <p className="section-heading__note">ideas convertidas en cosas que funcionan</p>
       </div>
-    </div>
+
+      <div className="project-toolbar" aria-label="Filtrar proyectos por tecnología">
+        <span className="project-toolbar__label">FILTRAR STACK</span>
+        <button
+          className={'filter-chip' + (selected.length === 0 ? ' filter-chip--active' : '')}
+          onClick={() => setSelected([])}
+          aria-pressed={selected.length === 0}
+        >
+          todos <span>{projects.length}</span>
+        </button>
+        {technologies.map((tech) => {
+          const Icon = TECH_ICONS[tech]
+          const count = projects.filter((project) => project.techs.includes(tech)).length
+          const isActive = selected.includes(tech)
+          return (
+            <button
+              key={tech}
+              className={'filter-chip' + (isActive ? ' filter-chip--active' : '')}
+              onClick={() => toggle(tech)}
+              aria-pressed={isActive}
+            >
+              {Icon && <Icon aria-hidden="true" />}
+              {tech} <span>{count}</span>
+            </button>
+          )
+        })}
+      </div>
+
+      <div className="project-list">
+        {visibleProjects.map((project, index) => (
+          <ProjectCard key={project.id} project={project} index={index} />
+        ))}
+        {visibleProjects.length === 0 && (
+          <p className="project-empty">No hay proyectos con esa combinación de tecnologías.</p>
+        )}
+      </div>
+      <p className="projects-page__count">{String(visibleProjects.length).padStart(2, '0')} proyectos visibles</p>
+    </section>
   )
 }

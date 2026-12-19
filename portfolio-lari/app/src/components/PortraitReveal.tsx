@@ -14,7 +14,7 @@ const PORTRAIT_SRC = '/hello-retrato.svg'
 const GROW_MS = 95
 const DISSOLVE_MS = 880
 const COOL_MS = 520
-const TRAIL_HOLD_MS = 420
+const TRAIL_HOLD_MS = 1000
 const HOT_GLYPH = '#f8ffe6'
 
 type RevealScene = {
@@ -219,7 +219,7 @@ export default function PortraitReveal() {
         stamp(from.x + (dx * step) / steps, from.y + (dy * step) / steps)
       }
       lastPoint = { x, y }
-      fadeAt = Number.POSITIVE_INFINITY
+      fadeAt = performance.now() + TRAIL_HOLD_MS
       schedule()
     }
 

@@ -3,12 +3,12 @@
 import { useRef, useState } from 'react'
 import Sidebar, { SidebarSection, TreeItem } from '../components/Sidebar'
 import { FileTextIcon, ImageIcon, MailIcon, PhoneIcon } from '../components/Icons'
-import { profile } from '../data/profile'
+import type { PortfolioProfile } from '../data/projects'
 import { intro, stats, steps } from '../data/natacion'
 import CountUp from '../components/CountUp'
 import type { CSSProperties } from 'react'
 
-export default function Intereses() {
+export default function Intereses({ profile }: { profile: PortfolioProfile }) {
   const scrollerRef = useRef<HTMLDivElement>(null)
   const [step, setStep] = useState(0) // 0 = portada, 1..3 = puntos del timeline
   const total = steps.length

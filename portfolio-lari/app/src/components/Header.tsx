@@ -1,49 +1,49 @@
 'use client'
 
-import { useState } from 'react'
-import ScrambleText from './ScrambleText'
-
 type HeaderProps = {
   tabs: { id: string; label: string }[]
   active: string
+  name: string
+  isDark: boolean
   onChange: (id: string) => void
+  onToggleTheme: () => void
 }
 
-function TabButton({
-  label,
-  active,
-  onClick,
-}: {
-  label: string
-  active: boolean
-  onClick: () => void
-}) {
-  const [run, setRun] = useState(0)
-  return (
-    <button
-      className={'tab' + (active ? ' tab--active' : '')}
-      onClick={onClick}
-      onMouseEnter={() => setRun((r) => r + 1)}
-    >
-      <ScrambleText text={label} play={run > 0} runKey={run} duration={400} />
-    </button>
-  )
-}
-
-export default function Header({ tabs, active, onChange }: HeaderProps) {
+export default function Header({ tabs, active, name, isDark, onChange, onToggleTheme }: HeaderProps) {
   return (
     <header className="header">
-      <span className="header__name">lara-muiña</span>
-      <nav className="tabs">
-        {tabs.map((t) => (
-          <TabButton
-            key={t.id}
-            label={t.label}
-            active={t.id === active}
-            onClick={() => onChange(t.id)}
-          />
+      <a className="header__name" href="#inicio" onClick={(event) => {
+        event.preventDefault()
+        onChange('hello')
+      }} aria-label={`${name}, ir al inicio`}>
+        <span className="header__prompt">~/</span> {name.toLowerCase()}
+      </a>
+      <nav className="tabs" aria-label="Navegación principal">
+        {tabs.map((tab) => (
+          <button
+            key={tab.id}
+            className={'tab' + (tab.id === active ? ' tab--active' : '')}
+            onClick={() => onChange(tab.id)}
+            aria-current={tab.id === active ? 'page' : undefined}
+          >
+            <span className="tab__prefix">./</span>
+            {tab.label}
+          </button>
         ))}
       </nav>
+      <div className="header__tools">
+        <button
+          className="theme-toggle"
+          type="button"
+          onClick={onToggleTheme}
+          aria-label={`Activar modo ${isDark ? 'claro' : 'oscuro'}`}
+          aria-pressed={isDark}
+        >
+          <span aria-hidden="true">{isDark ? '☼' : '◐'}</span>
+          <span>{isDark ? 'modo claro' : 'modo oscuro'}</span>
+        </button>
+        <span className="header__build"><i /> portfolio_v1.0</span>
+      </div>
     </header>
   )
 }

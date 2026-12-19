@@ -121,15 +121,13 @@ a { color: inherit; }
 .hello-page { height: 100%; }
 .portrait-opening { position: relative; height: 100%; min-height: 420px; overflow: hidden; background: var(--paper); }
 .portrait-opening .portrait-reveal { width: 100%; height: 100%; min-height: 100%; background: var(--paper); }
-.portrait-opening .portrait-reveal__photo { object-position: center 12%; }
 .portrait-opening__scroll { position: absolute; right: clamp(18px, 4vw, 56px); bottom: 24px; z-index: 1; display: flex; align-items: center; gap: 10px; color: #f1f5f9; font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; text-shadow: 0 1px 5px rgba(0,0,0,.95); pointer-events: none; }
 .portrait-opening__scroll i { color: var(--lime); font-size: 18px; font-style: normal; }
-.portrait-reveal { position: relative; display: block; min-width: 0; min-height: 290px; overflow: hidden; padding: 0; border: 0; background: var(--ink); text-align: left; touch-action: manipulation; }
+.portrait-reveal { position: relative; display: block; min-width: 0; min-height: 290px; overflow: hidden; padding: 0; border: 0; background: var(--ink); text-align: left; touch-action: manipulation; cursor: crosshair; }
 .portrait-reveal__photo, .portrait-reveal__ascii { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .portrait-reveal__photo { object-fit: cover; transition: filter .35s ease; }
-.portrait-reveal__ascii { clip-path: inset(0 calc(100% - var(--ascii-progress)) 0 0); opacity: 0; transition: clip-path .12s linear, opacity .2s ease; }
+.portrait-reveal__ascii { pointer-events: none; }
 .portrait-reveal[data-ascii-visible='true'] .portrait-reveal__photo { filter: brightness(.38) saturate(.45); }
-.portrait-reveal[data-ascii-visible='true'] .portrait-reveal__ascii { opacity: 1; }
 .portrait-reveal__hint { position: absolute; bottom: 12px; left: 12px; padding: 8px 10px; border: 1px solid var(--lime); background: #0F172B; color: var(--lime); font-size: 10px; font-weight: 700; letter-spacing: .04em; box-shadow: 0 2px 12px rgba(0,0,0,.5); }
 .portrait-reveal:focus-visible { outline: 2px solid var(--lime); outline-offset: -4px; }
 .intro__focus { display: flex; align-items: center; flex-wrap: wrap; gap: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
